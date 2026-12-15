@@ -9,6 +9,7 @@ langchain-text-splitters==0.3.8
 streamlit==1.33.0  # 1.32.2 caps packaging<24, conflicts with pinecone 7 (pip ignored it; uv won't)
 pandas==2.2.3
 numpy==1.26.4
+pyarrow==21.0.0  # pandas parquet engine; pyarrow 22+ requires numpy>=2 (unpinned, it broke JGB/FED pages 2026-12)
 altair==5.2.0
 fredapi==0.5.2
 tabulate==0.9.0

@@ -331,13 +331,17 @@ Weighted Average Life (WAL): The weighted average time until loan principal is r
 
 Overcollateralization (OC) Tests: These compare the par value of the collateral to the outstanding balance of a given tranche and all tranches senior to it:
 
-<!-- formula-not-decoded -->
+$$
+\text{OC Ratio} = \frac{\text{Collateral Par Value}}{\text{Outstanding Balance of Covered Tranches}}
+$$
 
 Each tranche has its own OC test with a minimum threshold (e.g., AAA OC ≥ 120%). If the test fails, cash that would otherwise flow to junior tranches or equity is diverted to pay down senior tranches until the test is cured.
 
 Interest Coverage (IC) Tests: These compare interest income from the collateral to interest due on the covered tranches:
 
-<!-- formula-not-decoded -->
+$$
+\text{IC Ratio} = \dfrac{\text{Interest Income from Collateral}}{\text{Interest Due on Covered Tranches}}
+$$
 
 A failing IC test similarly redirects cash away from junior investors toward senior paydown. Together, OC and IC tests act as automatic de-leveraging mechanisms that protect senior investors when the portfolio takes losses.
 
@@ -628,7 +632,9 @@ To accommodate CDOnet, the default probabilities are geometrically interpolated 
 
 As in the ACLI/MA Bond Model, a Gaussian copula is used with a 10% correlation assumption. In the ACLI/MA Bond Model, this involves sampling a random variable for each year from the standard normal distribution (the systematic risk) and one random variable for each line item and each year (the idiosyncratic risk). A default occurs for line item 𝑖𝑖 if:
 
-<!-- formula-not-decoded -->
+$$
+\sqrt{10\%} \times Z_{systematic} + \sqrt{90\%} \times Z^{i}_{idiosyncratic} \leq \Phi^{-1}(P^{i}_{default})
+$$
 
 where Φ is the cumulative distribution function (CDF) for a standard normal variable. This is mathematically equivalent to sampling a default for each line item 𝑖𝑖 with probability 𝑃𝑃𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑 𝑖𝑖 because the sum of two normal variables is normal; because the mean for both the systematic and idiosyncratic components is 0; and because the composite variance is �√10%�2 + �√90%�2 = 100%= 1. In the ACLI/MA Bond Model, the defaults are sampled by year rather than month so the systematic components represent annual probabilities. To not over-diversify, the Collateral Model uses the same 𝑍𝑍𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 factor for all 12 months in each year but a different idiosyncratic factor for each month. If a loan defaults, the year and month are recorded. Only the time of the first simulated default is recorded-the ACLI/MA Bond Model can simulate multiple defaults per line item since the model assumes that all defaulted bonds are replaced by identical bonds, paid for by surplus.
 
@@ -1300,7 +1306,9 @@ For these reasons, the Academy concludes that there are insufficient data points
 
 An isotonic regression (see Appendix M) forces monotonicity by taking weighted averages of adjacent points. A1, for example, has a Modeled C-1 Factor (after adjusting for reinvestment horizon) of 0.41%. It sits above A2 (in quality), which has a Modeled C-1 Factor of 0.10%. Taking a weighted averageweighting by the number of observations-forces both A1 and A2 to have a factor of:
 
-<!-- formula-not-decoded -->
+$$
+\frac{0.41\% \times 246 + 0.10\% \times 1{,}642}{246 + 1{,}642} = 0.14\%
+$$
 
 The resulting factors are:
 
@@ -1340,21 +1348,31 @@ Because the resulting A3 factors are quite different, credibility-weighting is a
 
 For the two models considered, the log-likelihoods are:
 
-<!-- formula-not-decoded -->
+$$
+ll_{proposed} = 16{,}316.88
+$$
 
-<!-- formula-not-decoded -->
+$$
+ll_{alternative} = 16{,}317.14.
+$$
 
 Because the two models use the same degrees of freedom, it follows that
 
-<!-- formula-not-decoded -->
+$$
+w_{proposed} = \frac{1}{1+e^{ll_{alternative}-ll_{proposed}}} = \frac{1}{1+e^{0.26}} = 44\% \qquad\qquad w_{alternative} = 1 - w_{proposed} = 56\%.
+$$
 
 This would imply a credibility-weighted C-1 Factor for A3 of
 
-<!-- formula-not-decoded -->
+$$
+44\% \times 1.45\% + \ 56\% \times 0.16\% = 0.72\%.
+$$
 
 Because both log-likelihood estimates round to 16,317, the Academy concludes that the difference in log-likelihoods may be attributable to random noise and that the simpler and more conservative 50/50 average is warranted. This produces a C-1 Factor for A3 of
 
-<!-- formula-not-decoded -->
+$$
+50\% \times 1.45\% +\ 50\% \times 0.16\% = \mathbf{0.80}\%.
+$$
 
 ## 5.3 Modeled Equity C-1 Factors by Comparable Attributes
 
@@ -2301,7 +2319,9 @@ Table G.1 - Tested Regressions for Potential Comparable Attributes
 
 Kernel density estimation (KDE) is a non-parametric technique for estimating the probability density function of a continuous random variable without imposing a parametric distributional assumption. Given a sample of n observed thickness values 𝑥𝑥1, 𝑥𝑥2,… , 𝑥𝑥𝑛𝑛, the KDE estimator evaluates the density at any point x as
 
-<!-- formula-not-decoded -->
+$$
+\hat{f}(x) = \frac{1}{nh} \times \sum_{i=1}^{n} K\left(\frac{x - x_i}{h}\right)
+$$
 
 where ℎ is the bandwidth and 𝐾𝐾 is the Gaussian kernel function, where 𝐾𝐾(𝑢𝑢) = 1 √2𝜋𝜋 × 𝑒𝑒 -𝑢𝑢2 2 . The density is evaluated on a fine grid of n = 2,048 equally spaced points spanning the support of the data, producing a smooth continuous approximation of the empirical thickness distribution. The bandwidth is selected using Silverman's Rule of Thumb, which minimizes the mean integrated squared error (MISE) under the assumption that the true density is Gaussian: ℎ = 0.9×min�𝜎𝜎�, 𝐼𝐼𝐼𝐼𝐼𝐼 1.34� ×𝑛𝑛-15, σ̂ is the sample standard deviation and IQR is the interquartile range. Because tranche thickness distributions are typically multimodal and right-skewed (Silverman's rule tends to over-smooth in such cases), the bandwidth is further scaled by a factor of 0.4 to sharpen the resolution of distinct thickness clusters. This multiplier was selected through visual inspection of the resulting density estimates across rating tiers and can be tuned as needed.
 
@@ -2509,17 +2529,23 @@ Let X denote the observed number of default events and Y denote the total number
 
 Under the assumption that defaults occur independently and with constant probability p, the number of defaults X follows a Binomial distribution:
 
-<!-- formula-not-decoded -->
+$$
+P(X|p,Y) = C(Y,X) \times p^{X} \times (1-p)^{Y-X}.
+$$
 
 A flat, non-informative prior is assigned to p, reflecting equal prior probability across all values of 𝑝𝑝 ∈ [0, 1]. This Uniform distribution is equivalent to p ~ Beta(α, β) with α = 1, β = 1.
 
 Because the Beta distribution is the conjugate prior for the Binomial likelihood, the posterior distribution of p given the observed data is also a Beta distribution and is obtained analytically via Bayes' theorem:
 
-<!-- formula-not-decoded -->
+$$
+P(p|X,Y) \propto P(X|p,Y) \times P(p).
+$$
 
 Then, 𝑝𝑝|𝑋𝑋, 𝑌𝑌 ∼ 𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵(𝛼𝛼 +𝑋𝑋, 𝛽𝛽 +𝑌𝑌-𝑋𝑋) = 𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵(1+𝑋𝑋, 1+𝑌𝑌 -𝑋𝑋). The expected value of a variable with beta distribution 𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵(𝑎𝑎, 𝑏𝑏) is 𝑎𝑎 𝑎𝑎+𝑏𝑏. Therefore,
 
-<!-- formula-not-decoded -->
+$$
+E[p|X,Y] = \frac{1+X}{(1+X)+(1+Y-X)} = \frac{1+X}{2+Y}.
+$$
 
 ## Appendix M Isotonic Regression
 
@@ -2529,7 +2555,9 @@ Figure M.1 - Illustrative Isotonic vs. Linear Regression Fit
 
 For 𝑥𝑥1 ≤ 𝑥𝑥2 ≤⋯≤ 𝑥𝑥𝑛𝑛, the isotonic regression solves:
 
-<!-- formula-not-decoded -->
+$$
+\min_{\hat{y}_1,\, \ldots, \hat{y}_n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 \;\; s.t. \; \hat{y}_1 \leq \hat{y}_2 \leq \cdots \leq \hat{y}_n
+$$
 
 The isotonic regression forces monotonicity, i.e., constrains data to be non-decreasing. The result is a stepwise fit where the steps correspond to weighted averages of the local points.
 

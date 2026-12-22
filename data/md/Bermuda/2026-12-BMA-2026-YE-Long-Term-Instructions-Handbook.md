@@ -490,7 +490,9 @@ Loss-absorbing Capacity of Future Bonuses and Other Discretionary Benefits
 - B5.16 The net BSCR (post diversification) (𝑛𝐵𝑆𝐶𝑅𝑑𝑖𝑣 ) is calculated by aggregating the net capital requirements using the relevant correlation matrices.
 - B5.17 The adjustment to the ECR for the loss-absorbing capacity of technical provisions is then
 
-<!-- formula-not-decoded -->
+$$
+Adj_{TP} = -\max\left(\min\left(BSCR^{div} - nBSCR^{div}, FDB\right), 0\right)
+$$
 
 Where FDB is the net present value of future bonuses or other discretionary benefits corresponding to the best estimate calculation. The FDB amount is used as a cap on the overall credit allowed for in the capital requirement calculation.
 
@@ -3174,7 +3176,9 @@ operating entities, capital adjustment for the loss absorbing capacity of deferr
 
 - D3.3 The equity investment risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{eq} = \sum_i \chi_i \times Eqastclass_i,
+$$
 
 where
 
@@ -3347,7 +3351,9 @@ D6.2 The charge is calculated by aggregating all the Asset Type, Bond/Mortgage L
 
 - D6.3 The concentration risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{Conc} = \sum_{i} \chi_i \times Concastclass_i
+$$
 
 i χ = the capital charge factors supplied by the BMA for each type i ss Concastcla of and
 
@@ -3486,7 +3492,9 @@ i ss Concastcla = value of corresponding asset in Asset Class.
 
 - D7.3 The credit risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{\text{cred}} = \sum_{i} \delta_i \times \text{debtor}_i \times \mu_r ,
+$$
 
 𝛿𝑖 = BMA-supplied credit risk capital charge factor for type of debtor i ; 𝑑𝑒𝑏𝑡𝑜𝑟𝑖= receivable amount from debtor i ; and
 
@@ -3549,7 +3557,9 @@ i ss Concastcla = value of corresponding asset in Asset Class.
 
 - D8.5 The insurance risk - mortality charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTmort} = \sum\nolimits_{\text{i}} \left(\alpha_{1\text{i}} \times NAAR_{1\text{i}}\right) + \sum\nolimits_{\text{i}} \left(\alpha_{2\text{i}} \times NAAR_{2\text{i}}\right)
+$$
 
 where:
 
@@ -3625,7 +3635,9 @@ Insurance Risk - Morbidity and Disability Capital Charge
 
 - D11.5 The insurance risk - morbidity and disability charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTmorb} = (\text{a}) + (\text{b}) + (\text{c}) + (\text{d}) + (\text{e})
+$$
 
 where:
 
@@ -3692,7 +3704,9 @@ where:
 
 - D12.3 The insurance risk - longevity charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTlong} = \sum\nolimits_{\text{i}} \left( \alpha_{\text{i}} \times BAR_{\text{i}} \right)
+$$
 
 ## where:
 
@@ -3724,7 +3738,9 @@ where:
 
 - D13.2 The other insurance risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LToth} = \sum\nolimits_{\text{i}} (\alpha_{\text{i}} \times BAR_{\text{i}})
+$$
 
 where:
 
@@ -3767,7 +3783,9 @@ Note: for GMDB only, where ratchets, resets, and roll-ups exist, the guarantee s
 
 - D14.5 The variable annuity guarantee risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTVA} = \text{either } \left(\sum_{i} TotalBSReq_{i} - TotalBAR - TotalGMB_{adj}\right) \text{ or } (IMCReq_{LTVA})
+$$
 
 - a) = higher of (a) and ; i q TotalBS Re + × i i GV1 1 (α + × i i GV 2 2 α ) 3 3 i i GV × α + × i i NAR1 4 (α + × i i NAR2 5 α ) 3 6 i i NAR × α
 - b) = the total BSCR adjusted reserves for variable annuity guarantee risk; BAR Total
@@ -3861,7 +3879,9 @@ Each feature is described below. At the bottom of the page the BSCR formula for 
 
 - D16.2 The 𝐵𝑆𝐶𝑅𝐶𝑜𝑟𝑟 shall be established on an economic balance sheet (EBS) valuation basis in accordance with the following formula -
 
-<!-- formula-not-decoded -->
+$$
+BSCR_{Corr} = \text{Basic BSCR} + C_{operational} + C_{regulatoryadj} + C_{otheradj} + C_{AdjTP}
+$$
 
 Where:
 
@@ -3881,7 +3901,9 @@ Basic BSCR = basic BSCR risk module charge;
 
 - D16.3 The Basic BSCR risk module charge calculation is determined in accordance with the following formula-
 
-<!-- formula-not-decoded -->
+$$
+\text{Basic BSCR} = \sqrt{\sum_{i,j} CorrBBSCR_{i,j} \times C_i \times C_j}
+$$
 
 Where - 𝐶𝑜𝑟𝑟𝐵𝐵𝑆𝐶𝑅𝑖,𝑗
 
@@ -3918,7 +3940,9 @@ combinations of i and j;
 
 ## D16.4 The market risk module charge calculation is determined in accordance with the following formula-
 
-<!-- formula-not-decoded -->
+$$
+C_{\text{Mrket}} = \sqrt{\sum_{i,j} \text{Market}_{i,j} \times C_i \times C_j}
+$$
 
 ## Where - 𝐶𝑜𝑟𝑟𝑀𝑎𝑟𝑘𝑒𝑡𝑖,𝑗
 
@@ -3967,7 +3991,9 @@ Table B - Market Risk Module Correlation Matrix
 
 D16.5 The long-term risk module charge calculation is determined in accordance with the following formula-
 
-<!-- formula-not-decoded -->
+$$
+\begin{aligned} C_{LT} = LT\_TransitionalFactor \, &\times \, C_{LT,New} \\ &+ (1 - LT\_TransitionalFactor) \times C_{LT,Old}; \end{aligned}
+$$
 
 = the Long-Term risk module charge calculated in accordance with D16.6;
 
@@ -3979,7 +4005,9 @@ When projecting future Long-Term Insurance Risk charges for the purposes of the 
 
 D16.6 The 𝐶𝐿𝑇,𝑂𝑙𝑑 charge calculation shall be determined in accordance with the following formula -
 
-<!-- formula-not-decoded -->
+$$
+C_{\text{LT},\text{Old}} = \sqrt{\sum_{i,j} \text{CorrLT}_{i,j} \times C_i \times C_j}
+$$
 
 | 𝐶𝑜𝑟𝑟𝐿𝑇𝑖,𝑗          |   𝐶𝐿𝑇𝑚𝑜𝑟𝑡𝑎𝑙𝑖𝑡𝑦 |   𝐶𝐿𝑇𝑠𝑡𝑜𝑝𝑙𝑜𝑠𝑠 |   𝐶𝐿𝑇𝑟𝑖𝑑𝑒𝑟 |   𝑪𝑳𝑻𝒎𝒐𝒓𝒃𝒊𝒅𝒊𝒕𝒚 |   𝐶𝐿𝑇𝑙𝑜𝑛𝑔𝑒𝑣𝑖𝑡𝑦 |   𝐶𝐿𝑇𝑉𝑎𝑟𝑖𝑎𝑏𝑙𝑒𝐴𝑛𝑛𝑢𝑖𝑡𝑦 |   𝐶𝐿𝑇𝑜𝑡ℎ𝑒𝑟𝑟𝑖𝑠𝑘 |
 |--------------------|----------------|---------------|------------|----------------|----------------|----------------------|----------------|
@@ -4021,7 +4049,9 @@ i,j
 
 D16.7 The 𝐶𝐿𝑇,𝑁𝑒𝑤 charge calculation shall be determined in accordance with the following formula -
 
-<!-- formula-not-decoded -->
+$$
+C_{LT,New} = \sqrt{\sum_{i,j} CorrLT_{i,j} \times C_i \times C_j} \, ;
+$$
 
 Where -
 
@@ -4315,11 +4345,15 @@ applying the instantaneous shock 𝜒𝑖 over the classes as set out below = re
 
 - D18.2 The equity investment risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{\text{equity}} = \sqrt{C_{equity}^{basic} + C_{equity}^{grandfathered}}
+$$
 
 - , where
 
-<!-- formula-not-decoded -->
+$$
+C_{\text{equity}}^{\text{basic}} = \sqrt{\sum\nolimits_{i,j} \text{CorrEq}_{i,j} \times C_i \times C_j}
+$$
 
 𝐶𝑒𝑞𝑢𝑖𝑡𝑦 𝑔𝑟𝑎𝑛𝑑𝑓𝑎𝑡ℎ𝑒𝑟𝑒𝑑 = the equity risk charge calculated according to section D3 for equity exposures that are grandfathered according to paragraph D18A below; 𝐶𝑜𝑟𝑟𝐸𝑞𝑖,𝑗 = the correlation factors of the equity risk correlation matrix in accordance with Table 2A;
 
@@ -4331,7 +4365,9 @@ i,j
 
 = risk charge i and risk charge j which are replaced by the following:
 
-<!-- formula-not-decoded -->
+$$
+C_{\,T\text{ype1}},\; C_{\,Type2}, C_{\,\text{Type3}},\; C_{\,\text{Type4}};
+$$
 
 𝐶𝑇ype1 = Type1 equity risk charge as calculated over the classes set out below;
 
@@ -4533,11 +4569,30 @@ The statement source for the weighted average of the difference in asset duratio
 
 - D19.10 The interest rate and liquidity risk option 2 charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{Interest} = \max\left\{\max\left(Shock_{IR,Down}, Shock_{IR,Up}\right) - OffSet_{ScenarioBased}, 0\right\}
+$$
 
 Where-
 
-<!-- formula-not-decoded -->
+$$
+\begin{aligned}
+&Shock_{IR,\omega} = \sum_{CCY} Shock_{IR,\omega}^{CCY} \\
+&Shock_{IR,\omega}^{CCY} = \left(MVA_{Before}^{CCY,Q} - MVA_{After,\omega}^{CCY,Q}\right) + \max\left(MVA_{Before}^{CCY,NQ} - MVA_{After,\omega}^{CCY,NQ}, 0\right) - \left(MVL_{Before}^{CCY} - MVL_{After,\omega}^{CCY}\right) \\
+&\omega = Down,\ Up \\
+&OffSet_{ScenarioBased} = \min\left(0.5 \cdot (BELiability_{WorstScenario} - BELiability_{BaseScenario}), 0.75 \cdot C_{Interest}^{WithoutOffset}\right) \\
+&C_{Interest}^{WithoutOffset} = max\left(Shock_{IR,Down}, Shock_{IR,Up}\right)
+\end{aligned}
+$$
+
+- $MVA_{Before}^{CCY,Q}$ = refers to the market value of qualified assets including derivatives qualifying as held for risk-mitigating purposes (as described in section B4) before shock ω (ω =Up or Down) by currency type (CCY), that has been converted to the functional currency as expressed in Form 1EBS / 4EBS;
+- $MVA_{After}^{CCY,Q}$ = refers to the revaluation of qualified assets including derivatives qualifying as held for risk-mitigating purposes (as described in section B4) after shocking interest rates by **χ**(CCY,ω) where (CCY) refers to currency type, ω refers to shock Down and Up, and **χ** refers to the shock vector where the revalued amount has been converted to the functional currency as reported in Form 1EBS / 4EBS prescribed in Table 3B;
+- $MVA_{Before}^{CCY,NQ}$ = refers to the market value of non-qualified assets that are derivatives not qualifying as held for risk-mitigating purposes (as described in section B4) before shockω (ω =Up or Down) by currency type (CCY), that has been converted to the functional currency as expressed in Form 1EBS / 4EBS;
+- $MVA_{After}^{CCY,NQ}$ = refers to the revaluation of non-qualified assets that are derivatives not qualifying as held for risk-mitigating purposes (as described in section B4) after shocking interest rates by **χ**(CCY,ω) where (CCY) refers to currency type, ω refers to shock Down and Up, and **χ** refers to the shock vector where the revalued amount has been converted to the functional currency as reported in Form 1EBS / 4EBS prescribed in Table 3B;
+- $MVL_{Before}^{CCY}$ = refers to the best estimate of insurance liabilities and other liabilities before shock ω (ω =Up or Down) by currency type that has been converted to the functional currency as reported in Form 1EBS / 4EBS;
+- $MVL_{After}^{CCY}$ = refers to the revaluation of the best estimate of insurance liabilities and other liabilities after shocking interest rates by **χ**(CCY,ω) where (CCY) refers to currency type, ω refers to shock Down and Up, and **χ** refers to the shock vector where the revalued amount has been converted to the functional currency as reported in Form 1EBS / 4EBS prescribed in Table 3B;
+- $BELiability_{BaseScenario}$ = refers to best estimate of liabilities in the base case scenario when using the scenario-based approach; and
+- $BELiability_{WorstScenario}$ = refers to best estimate of liabilities in the worst-case scenario when using the scenario-based approach.
 
 Items
 
@@ -4675,7 +4730,9 @@ Items
 
 - D20.4 The currency risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{Currency} = \sum_{i} \max \left\{ \left[ \begin{gathered} \left( MVA_{i,Before} - MVA_{i,After}(\chi_i) \right) + \left( MVDL^{Q}_{i,Before} - MVDL^{Q}_{i,After}(\chi_i) \right) + \cdots \\ + \left( MVDS^{Q}_{i,Before} - MVDS^{Q}_{i,After}(\chi_i) \right) + \max\left( MVDL^{NQ}_{i,Before} - MVDL^{NQ}_{i,After}(\chi_i), 0 \right) + \cdots \\ + \max\left( MVDS^{NQ}_{i,Before} - MVDS^{NQ}_{i,After}(\chi_i), 0 \right) - \left( MVL_{i,Before} - MVL_{i,After}(\chi_i) \right) + \cdots \\ + Currproxybscr_i \times \chi_i \end{gathered} \right], 0 \right\}
+$$
 
 i χ
 
@@ -4833,7 +4890,9 @@ where there are no prior submissions available, the BSCR proxy factor is the abo
 
 - D21.3 The concentration risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{Concentration} = \sum_{i} \chi_{i} \times Concastclass_{i}
+$$
 
 where
 
@@ -4987,7 +5046,9 @@ This approach allows for new insurers that have not had claims and allows for a 
 
 - D22.4 The credit risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{credit} = \sum_{i} \delta_i \times debtor_i \times \mu_r + \text{CCROTC}
+$$
 
 - = BMA-supplied credit risk capital charge factor for type of i
 - = receivable amount from 𝑑𝑒𝑏𝑡𝑜𝑟𝑖 net of any collateral in favour of the insurer;
@@ -5075,7 +5136,9 @@ r µ
 
 - D23.5 The insurance risk - mortality charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTmort} = \sum_{\text{i}} (\alpha_{1\text{i}} \times NAAR_{1\text{i}}) + \sum_{\text{i}} (\alpha_{2\text{i}} \times NAAR_{2\text{i}}),
+$$
 
 ## where
 
@@ -5151,7 +5214,9 @@ Insurance Risk - Morbidity and Disability Capital Charge
 
 - D26.5 The insurance risk - morbidity and disability charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTmorb} = (\text{a}) + (\text{b}) + (\text{c}) + (\text{d}) + (\text{e})
+$$
 
 where:
 
@@ -5215,7 +5280,9 @@ Insurance Risk - Longevity Capital Charge
 
 - D27.3 The insurance risk - longevity charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTlong} = \sum\nolimits_{\text{i}} \left(\alpha_{\text{i}} \times BAR_{\text{i}}\right)
+$$
 
 ## where:
 
@@ -5247,7 +5314,9 @@ Other Insurance Risk Capital Charge
 
 - D28.2 The other insurance risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LToth} = \sum_{\text{i}} \left(\alpha_{\text{i}} \times BAR_{\text{i}}\right)
+$$
 
 where:
 
@@ -5534,7 +5603,9 @@ Note: For GMDB only, where ratchets, resets, and roll-ups exist, the guarantee s
 
 - D31.4 The variable annuity guarantee risk charge calculation can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+C_{LTVA} = \text{either } \left(\sum_i TotalBSReq_i - TotalBAR - TotalGMB_{adj}\right) \text{ or } (IMCReq_{LTVA})
+$$
 
 wherein -
 
@@ -5613,7 +5684,9 @@ which is added to the BSCR (after correlation adjustment) to arrive at the BSCR.
 
 - D32.4 The adjustment for loss absorbing capacity of technical provisions due to management actions can be summarised by the following formula:
 
-<!-- formula-not-decoded -->
+$$
+Adj_{TP} = -\max(\min(\text{Basic BSCR} - \text{Basic nBSCR}, FDB), 0)
+$$
 
 Where-
 

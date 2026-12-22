@@ -240,7 +240,9 @@ Measured as of the end of prior period
 
 Remeasurement cost
 
-<!-- formula-not-decoded -->
+$$
+60 - 50
+$$
 
 = 10
 
@@ -267,7 +269,9 @@ Remeasurement cost equals the product of accumulated premium (P) and the change 
 
 Remeasurement cost
 
-<!-- formula-not-decoded -->
+$$
+(^{\text{updated}}\text{N} - {}^{\text{prior}}\text{N}) \times {}^{\text{accumulated}}\text{P}
+$$
 
 <!-- image -->
 
@@ -288,7 +292,9 @@ Measured as of the beginning of current period
 
 Remeasurement cost
 
-<!-- formula-not-decoded -->
+$$
+\begin{aligned} (80\%-75\%)&\times 200 \\ &= 5\%\times 200 \\ &= 10 \end{aligned}
+$$
 
 ## Cohort B - cost of 10
 
@@ -307,7 +313,9 @@ Measured as of the beginning of current period
 
 Remeasurement cost
 
-<!-- formula-not-decoded -->
+$$
+\begin{aligned} (80\%&-75\%)\times 200 \\ &= 5\%\times 200 \\ &= 10 \end{aligned}
+$$
 
 ## Unexplained
 
@@ -330,7 +338,9 @@ Remeasurement cost is matched to prior revenue as a proportion of any change in 
 
 ## Remeasurement cost
 
-<!-- formula-not-decoded -->
+$$
+[\Delta \text{PV(B)} - \text{priorN} \times \Delta \text{PV(P)}] \times \text{h}
+$$
 
 <!-- image -->
 
@@ -639,6 +649,14 @@ CHRIS ZUIKER
 - NPR (Net Premium Ratio)
 - PV Net Premiums
 - Benefit Reserve
+
+$$
+Z = f(X, Y)
+$$
+
+$$
+\sigma_Z^2 \approx \left(\frac{\partial f}{\partial X}\right)^2 \sigma_X^2 + \left(\frac{\partial f}{\partial Y}\right)^2 \sigma_Y^2 + 2\left(\frac{\partial f}{\partial X}\right)\left(\frac{\partial f}{\partial Y}\right) cov(X, Y)
+$$
 
 <!-- image -->
 

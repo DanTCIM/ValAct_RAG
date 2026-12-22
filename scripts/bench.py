@@ -18,7 +18,7 @@ except ImportError:
 
 from valact.clients import get_anthropic_client
 from valact.rag import StageTimings, run_retrieval
-from valact.settings import ANTHROPIC_MODEL
+from valact.settings import ANSWER_EFFORT, ANTHROPIC_MODEL
 
 
 def _load_queries(path: Path) -> list[tuple[str, str, str]]:
@@ -46,8 +46,8 @@ def _time_first_token(query: str, parents) -> tuple[float, int]:
         model=ANTHROPIC_MODEL,
         system=system,
         messages=messages,
-        max_tokens=256,
-        thinking={"type": "between_tools"},
+        max_tokens=4096,
+        extra_body=ANSWER_EFFORT,
     ) as stream:
         for chunk in stream.text_stream:
             if first is None and chunk:

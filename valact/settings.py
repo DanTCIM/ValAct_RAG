@@ -28,7 +28,13 @@ EMBED_DIM = 1024
 # Single source of truth for the chat LLM. Used by the main RAG answer pipeline
 # (valact.rag.answer_stream) and the FRED/JGB tool-use chat (valact.yield_chat).
 # Change this in one place to update everywhere.
-ANTHROPIC_MODEL = "claude-sonnet-5-5"
+ANTHROPIC_MODEL = "claude-sonnet-5-6"
+
+# Sonnet 5.6 always thinks (thinking can't be turned off), so effort is the
+# control. Thinking tokens count against max_tokens: leave headroom at each call.
+# Sent through extra_body because the pinned anthropic SDK predates output_config.
+ANSWER_EFFORT = {"output_config": {"effort": "medium"}}  # RAG answers
+LIGHT_EFFORT = {"output_config": {"effort": "low"}}  # yield chat and ingest steps
 
 COHERE_RERANK_MODEL = "rerank-v3.5"
 

@@ -15,6 +15,7 @@ from valact.clients import (
 )
 from valact.embed import embed_query
 from valact.settings import (
+    ANSWER_EFFORT,
     ANTHROPIC_MODEL,
     COHERE_RERANK_MODEL,
     MAX_CONTEXT_PARENTS,
@@ -321,7 +322,7 @@ def answer_stream(
     history: list[dict],
     parents: list[ParentDoc],
     *,
-    max_tokens: int = 4096,
+    max_tokens: int = 8192,
 ) -> Iterator[str]:
     client = get_anthropic_client()
     system, messages = build_messages(query, history, parents)
@@ -330,6 +331,7 @@ def answer_stream(
         system=system,
         messages=messages,
         max_tokens=max_tokens,
+        extra_body=ANSWER_EFFORT,
     ) as stream:
         for chunk in stream.text_stream:
             yield chunk

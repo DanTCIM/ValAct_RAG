@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 from valact.clients import get_anthropic_client
-from valact.settings import ANTHROPIC_MODEL, SUMMARY_PATH
+from valact.settings import ANTHROPIC_MODEL, LIGHT_EFFORT, SUMMARY_PATH
 
-SUMMARY_MAX_TOKENS = 1500
+SUMMARY_MAX_TOKENS = 6000
 
 _INSTRUCTION = """You are summarizing an actuarial / accounting / regulatory document for a RAG corpus index.
 Produce a single plain-text summary following this exact structure (no markdown headings, plain labels with colons):
@@ -37,7 +37,7 @@ def summarize_md(md_path: Path, collection: str, *, max_chars: int = 120_000) ->
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
         max_tokens=SUMMARY_MAX_TOKENS,
-        thinking={"type": "between_tools"},
+        extra_body=LIGHT_EFFORT,
         messages=[
             {
                 "role": "user",

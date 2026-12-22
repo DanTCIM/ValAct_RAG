@@ -8,9 +8,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from valact.clients import get_anthropic_client
-from valact.settings import ANTHROPIC_MODEL
+from valact.settings import ANTHROPIC_MODEL, LIGHT_EFFORT
 
-REVIEW_MAX_TOKENS = 4096
+REVIEW_MAX_TOKENS = 16000
 
 
 @dataclass
@@ -84,7 +84,7 @@ def lint_md(md_path: Path, pdf_path: Path) -> list[ReviewIssue]:
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
         max_tokens=REVIEW_MAX_TOKENS,
-        thinking={"type": "between_tools"},
+        extra_body=LIGHT_EFFORT,
         messages=[
             {
                 "role": "user",

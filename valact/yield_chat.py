@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from valact.clients import get_anthropic_client
-from valact.settings import ANTHROPIC_MODEL
+from valact.settings import ANTHROPIC_MODEL, LIGHT_EFFORT
 
 
 def _tool_specs(series_columns: list[str]) -> list[dict]:
@@ -195,8 +195,8 @@ def chat_about_yields(
             system=system,
             tools=tools,
             messages=messages,
-            max_tokens=4096,
-            thinking={"type": "between_tools"},
+            max_tokens=8192,
+            extra_body=LIGHT_EFFORT,
         ) as stream:
             for delta in stream.text_stream:
                 text_so_far += delta

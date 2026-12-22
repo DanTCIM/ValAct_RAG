@@ -7,9 +7,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from valact.clients import get_anthropic_client
-from valact.settings import ANTHROPIC_MODEL, COLLECTION_LABELS, COLLECTIONS
+from valact.settings import ANTHROPIC_MODEL, COLLECTION_LABELS, COLLECTIONS, LIGHT_EFFORT
 
-CLASSIFY_MAX_TOKENS = 400
+CLASSIFY_MAX_TOKENS = 4000
 
 
 @dataclass
@@ -58,7 +58,7 @@ def suggest_collection(pdf_path: Path) -> Suggestion:
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
         max_tokens=CLASSIFY_MAX_TOKENS,
-        thinking={"type": "between_tools"},
+        extra_body=LIGHT_EFFORT,
         system=_SYSTEM,
         messages=[
             {

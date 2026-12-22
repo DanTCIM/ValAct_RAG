@@ -16,7 +16,7 @@ uv run python -m ingest.add_doc scaffold --suggest
 uv run python -m ingest.add_doc run
 ```
 
-That's it. Six stages run per PDF: docling convert (local) → Claude lint+safe-fix → Claude summary → JSON manifests → embed+upsert → move PDF to `data/pdf/{collection}/`.
+That's it. Seven stages run per PDF: docling convert (local) → Claude reads formulas docling could not → Claude lint+safe-fix → Claude summary → JSON manifests → embed+upsert → move PDF to `data/pdf/{collection}/`.
 
 ## Variations
 
@@ -69,8 +69,9 @@ uv run python -m ingest.add_doc one --pdf data/pdf/{collection}/X.pdf \
 
 ## Code map (when something needs changing)
 
-- `ingest/add_doc.py` — CLI orchestrator. The six `_stage_*` functions are the pipeline stages.
+- `ingest/add_doc.py` — CLI orchestrator. The seven `_stage_*` functions are the pipeline stages.
 - `ingest/pdf2md.py` — local PDF → Markdown via docling (no API key), run in an isolated `uv run --with docling==…` env so it never touches the app's pins.
+- `ingest/formulas.py` — crops each formula docling marked as unread, has Claude transcribe it to LaTeX, and prints `CHECK` lines for unsure ones and for formulas drawn as pictures (add those by hand).
 - `ingest/md_review.py` — Claude lint + safe-fix.
 - `ingest/summarize.py` — Claude summary generator.
 - `ingest/classify.py` — optional category suggester (uses Anthropic PDF input).

@@ -5,20 +5,25 @@ so its heavy deps (torch, transformers, newer httpx) never touch the app's
 pinned requirements.txt. First run downloads the env + layout models (~1 min);
 later runs reuse the uv / Hugging Face caches.
 
-Equations come out as plain text, not LaTeX, and graphic section headers can
-be missed; the Claude lint stage (md_review.py) is the check for anything that
-converted badly.
+Simple equations come out as plain text; the ones docling can't read get a
+marker, and formulas.py fills those in. Graphic section headers can be missed;
+the Claude lint stage (md_review.py) is the check for anything that converted
+badly.
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 from pathlib import Path
 
+from ingest.formulas import save_boxes
+
 DOCLING_SPEC = "docling==2.132.0"
 
 
-def convert_pdf(pdf_path: Path, out_dir: Path) -> Path:
+def convert_pdf(pdf_path: Path, out_dir: Path, *, boxes_path: Path) -> Path:
+    """Write the Markdown to out_dir and the unread formulas' locations to boxes_path."""
     pdf_path = Path(pdf_path)
     if not pdf_path.is_file():
         raise FileNotFoundError(pdf_path)
@@ -30,7 +35,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path) -> Path:
         cmd = [
             "uv", "run", "--no-project", "--isolated", "--python", "3.12",
             "--with", DOCLING_SPEC,
-            "docling", "--to", "md", "--image-export-mode", "placeholder",
+            "docling", "--to", "md", "--to", "json", "--image-export-mode", "placeholder",
             "--output", tmp, str(pdf_path.resolve()),
         ]
         proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True)
@@ -40,6 +45,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path) -> Path:
                 f"docling failed (exit {proc.returncode}): {proc.stderr[-2000:]}"
             )
         md = produced.read_text(encoding="utf-8")
+        save_boxes(json.loads(produced.with_suffix(".json").read_text("utf-8")), boxes_path)
 
     out_path = out_dir / (pdf_path.stem + ".md")
     out_path.write_text(md, encoding="utf-8")

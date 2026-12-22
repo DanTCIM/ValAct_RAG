@@ -97,7 +97,7 @@ def merge_with_existing(
 
 # --- per-PDF checkpoint state -----------------------------------------------
 
-STAGES = ["convert", "review", "summarize", "manifest", "embed", "place_pdf"]
+STAGES = ["convert", "formulas", "review", "summarize", "manifest", "embed", "place_pdf"]
 
 
 def state_dir() -> Path:

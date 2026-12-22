@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 import traceback
@@ -25,7 +26,7 @@ from valact.settings import (
     PINECONE_INDEX,
 )
 
-from ingest import classify, manifest, md_review, pdf2md, summarize
+from ingest import classify, formulas, manifest, md_review, pdf2md, summarize
 from ingest.inbox import (
     STAGES,
     ManifestRow,
@@ -128,6 +129,10 @@ def _state_review_diff(stem: str) -> Path:
     return Path(ADD_DOC_STATE_PATH) / f"{stem}_review.diff"
 
 
+def _formula_boxes_path(stem: str) -> Path:
+    return state_dir() / f"{stem}_formula_boxes.json"
+
+
 def _md_path_for(stem: str, collection: str) -> Path:
     return Path(BASE_MD_PATH) / collection / f"{stem}.md"
 
@@ -137,9 +142,38 @@ def _stage_convert(row: ManifestRow, pdf_src: Path, force: bool) -> Path:
     if not force and md_out.exists() and is_done(row.stem, "convert"):
         print(f"  [convert] already done → {md_out}")
         return md_out
-    md_path = pdf2md.convert_pdf(pdf_src, md_out.parent)
+    md_path = pdf2md.convert_pdf(
+        pdf_src, md_out.parent, boxes_path=_formula_boxes_path(row.stem)
+    )
     mark_done(row.stem, "convert", md_path=str(md_path))
     return md_path
+
+
+def _stage_formulas(row: ManifestRow, pdf_src: Path, md_path: Path, force: bool) -> None:
+    if not force and is_done(row.stem, "formulas"):
+        print("  [formulas] already done")
+        return
+    boxes_path = _formula_boxes_path(row.stem)
+    if not boxes_path.exists():
+        print("  [formulas] no locations saved (converted before this stage existed)")
+        return
+    boxes = json.loads(boxes_path.read_text(encoding="utf-8"))
+    if boxes["unmarked"]:
+        pages = ", ".join(str(p) for p in sorted({b["page"] for b in boxes["unmarked"]}))
+        print(f"  [formulas] CHECK: formula drawn as a picture, not in the MD (page {pages})")
+
+    md_text = md_path.read_text(encoding="utf-8")
+    if formulas.MARKER not in md_text:
+        mark_done(row.stem, "formulas", n=0)
+        return
+    print(f"  [formulas] reading {md_text.count(formulas.MARKER)} formula(s) with Claude...")
+    results = formulas.read_formulas(md_text, pdf_src, boxes["marked"])
+    formulas.save_report(results, state_dir() / f"{row.stem}_formulas.json")
+    md_path.write_text(formulas.fill_formulas(md_text, results), encoding="utf-8")
+    for f in results:
+        if not f.sure:
+            print(f"    CHECK page {f.page}: {f.latex or '(not read)'} -- {f.note}")
+    mark_done(row.stem, "formulas", n=len(results))
 
 
 def _stage_review(
@@ -265,6 +299,9 @@ def _process_row(
             )
         md_path = _stage_convert(row, pdf_src, force)
         stages_run.append("convert")
+
+        _stage_formulas(row, pdf_src, md_path, force)
+        stages_run.append("formulas")
 
         _stage_review(row, pdf_src, md_path, review_mode, force, review_large)
         stages_run.append("review")

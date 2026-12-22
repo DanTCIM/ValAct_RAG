@@ -85,4 +85,5 @@ uv run python -m ingest.add_doc one --pdf data/pdf/{collection}/X.pdf \
 - **Collection must be one of the 12** in `valact/settings.py` `COLLECTIONS`. Typos will be rejected at run time.
 - **`run` won't process a row with empty `collection`** — fill it in the CSV.
 - **URLs aren't auto-detected.** If you don't supply one, pass `--allow-missing-urls`.
+- **Very large documents skip the lint** (over 350,000 tokens, very roughly 100 PDF pages), because a 300-page document costs dollars to review. The run prints the size and estimated cost. Add `--review-large` to review it anyway; if the document is already embedded, use `--purge --review-large`.
 - **Lint can have false positives** — review the report before trusting it. Claude flags issues it *thinks* exist; verify against the PDF.

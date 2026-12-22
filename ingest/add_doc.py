@@ -148,6 +148,7 @@ def _stage_review(
     md_path: Path,
     mode: str,
     force: bool,
+    review_large: bool,
 ) -> None:
     if mode == "skip":
         mark_done(row.stem, "review", skipped=True)
@@ -162,7 +163,14 @@ def _stage_review(
         mark_done(row.stem, "review", mode="manual")
         return
 
-    print("  [review] linting with Claude...")
+    tokens, cost = md_review.estimate_review(md_path, pdf_src)
+    size = f"{tokens:,} tokens, about ${cost:.2f}"
+    if tokens > md_review.REVIEW_LARGE_TOKENS and not review_large:
+        # Not marked done, so a later run with --review-large still reviews it.
+        print(f"  [review] SKIPPED, large document ({size}); use --review-large to review it")
+        return
+
+    print(f"  [review] linting with Claude ({size})...")
     issues = md_review.lint_md(md_path, pdf_src)
     md_review.save_report(issues, _state_review_json(row.stem))
     print(md_review.summarize_issues(issues))
@@ -245,6 +253,7 @@ def _process_row(
     pdf_src: Path,
     index_name: str,
     review_mode: str,
+    review_large: bool,
     allow_missing_url: bool,
     force: bool,
 ) -> RowResult:
@@ -257,7 +266,7 @@ def _process_row(
         md_path = _stage_convert(row, pdf_src, force)
         stages_run.append("convert")
 
-        _stage_review(row, pdf_src, md_path, review_mode, force)
+        _stage_review(row, pdf_src, md_path, review_mode, force, review_large)
         stages_run.append("review")
 
         _stage_summarize(row, md_path, force)
@@ -339,6 +348,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             pdf_src=pdf_src,
             index_name=args.index,
             review_mode=args.review_mode,
+            review_large=args.review_large,
             allow_missing_url=args.allow_missing_urls,
             force=args.purge,
         )
@@ -394,6 +404,7 @@ def cmd_one(args: argparse.Namespace) -> int:
         pdf_src=pdf_path,
         index_name=args.index,
         review_mode=args.review_mode,
+        review_large=args.review_large,
         allow_missing_url=args.allow_missing_urls,
         force=args.purge,
     )
@@ -442,6 +453,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="auto",
         help="auto = lint+safe-fix (default); lint = lint only; manual = pause; skip = no review",
     )
+    rp.add_argument(
+        "--review-large",
+        action="store_true",
+        help="Review very large documents too (skipped by default because of cost)",
+    )
     rp.add_argument("--allow-missing-urls", action="store_true")
     rp.add_argument(
         "--purge", action="store_true", help="Ignore checkpoints; re-run every stage"
@@ -457,6 +473,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--review-mode",
         choices=["auto", "lint", "manual", "skip"],
         default="auto",
+    )
+    op.add_argument(
+        "--review-large",
+        action="store_true",
+        help="Review very large documents too (skipped by default because of cost)",
     )
     op.add_argument("--allow-missing-urls", action="store_true")
     op.add_argument("--purge", action="store_true")

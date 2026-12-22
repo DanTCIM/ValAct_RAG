@@ -8,9 +8,14 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from valact.clients import get_anthropic_client
-from valact.settings import ANTHROPIC_MODEL, LIGHT_EFFORT
+from valact.settings import ANTHROPIC_INPUT_USD_PER_MTOK, ANTHROPIC_MODEL, LIGHT_EFFORT
 
 REVIEW_MAX_TOKENS = 16000
+
+# Reviews above this many input tokens (very roughly 100 PDF pages) are skipped
+# unless asked for: the PDF and the Markdown are both sent in full, so a 300-page
+# document costs dollars.
+REVIEW_LARGE_TOKENS = 350_000
 
 
 @dataclass
@@ -77,25 +82,44 @@ def _strip_code_fence(text: str) -> str:
     return text
 
 
+def _review_messages(md_path: Path, pdf_path: Path) -> list[dict]:
+    return [
+        {
+            "role": "user",
+            "content": [
+                _pdf_block(Path(pdf_path)),
+                _md_block(Path(md_path).read_text(encoding="utf-8")),
+                {"type": "text", "text": _LINT_INSTRUCTION},
+            ],
+        }
+    ]
+
+
+def estimate_review(md_path: Path, pdf_path: Path) -> tuple[int, float]:
+    """Return (input tokens, approximate input cost in USD). Token counting is free."""
+    tokens = (
+        get_anthropic_client()
+        .messages.count_tokens(
+            model=ANTHROPIC_MODEL, messages=_review_messages(md_path, pdf_path)
+        )
+        .input_tokens
+    )
+    # 1.25x: the PDF and Markdown blocks are written to the prompt cache.
+    return tokens, tokens * 1.25 * ANTHROPIC_INPUT_USD_PER_MTOK / 1_000_000
+
+
 def lint_md(md_path: Path, pdf_path: Path) -> list[ReviewIssue]:
-    md_text = Path(md_path).read_text(encoding="utf-8")
     client = get_anthropic_client()
 
-    resp = client.messages.create(
+    # Streamed so a long review can't hit the SDK's 10-minute timeout, which
+    # retries silently and bills the whole request again.
+    with client.messages.stream(
         model=ANTHROPIC_MODEL,
         max_tokens=REVIEW_MAX_TOKENS,
         extra_body=LIGHT_EFFORT,
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    _pdf_block(Path(pdf_path)),
-                    _md_block(md_text),
-                    {"type": "text", "text": _LINT_INSTRUCTION},
-                ],
-            }
-        ],
-    )
+        messages=_review_messages(md_path, pdf_path),
+    ) as stream:
+        resp = stream.get_final_message()
 
     raw = "".join(block.text for block in resp.content if getattr(block, "type", None) == "text")
     raw = _strip_code_fence(raw)

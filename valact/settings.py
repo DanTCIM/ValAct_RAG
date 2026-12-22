@@ -29,6 +29,7 @@ EMBED_DIM = 1024
 # (valact.rag.answer_stream) and the FRED/JGB tool-use chat (valact.yield_chat).
 # Change this in one place to update everywhere.
 ANTHROPIC_MODEL = "claude-sonnet-5-6"
+ANTHROPIC_INPUT_USD_PER_MTOK = 2.0  # for cost estimates; update with the model
 
 # Sonnet 5.6 always thinks (thinking can't be turned off), so effort is the
 # control. Thinking tokens count against max_tokens: leave headroom at each call.
